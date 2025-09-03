@@ -1,0 +1,39 @@
+name: file_ops
+description: Extended file system operations
+commands:
+  create_file:
+    description: Create a new file with content
+    parameters:
+      path:
+        type: string
+        description: Path to the file to create
+        required: true
+      content:
+        type: string
+        description: Content to write to the file
+        required: false
+        default: ""
+    dangerous: false
+    
+  delete_file:
+    description: Delete a file
+    parameters:
+      path:
+        type: string
+        description: File to delete
+        required: true
+    dangerous: true
+    requires_confirmation: true
+    
+  copy_file:
+    description: Copy a file
+    parameters:
+      source:
+        type: string
+        description: Source file path
+        required: true
+      destination:
+        type: string
+        description: Destination file path
+        required: true
+    dangerous: false

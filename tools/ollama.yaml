@@ -1,0 +1,139 @@
+name: ollama_models
+description: "Extended Ollama model operations via YAML"
+commands:
+  download_model:
+    description: "Download a specific model version"
+    template:
+      method: "pull"
+      parameters:
+        model_name: "{{model_name}}"
+        insecure: false
+    parameters:
+      model_name:
+        type: string
+        required: true
+        description: "Model name with optional tag (e.g., llama3.2:3b)"
+
+  list_running:
+    description: "Show currently running models with resource usage"
+    template:
+      method: "ps"
+      parameters: {}
+    parameters: {}
+
+  quick_chat:
+    description: "Quick chat with a model"
+    template:
+      method: "run"
+      parameters:
+        model_name: "{{model_name}}"
+        prompt: "{{question}}"
+    parameters:
+      model_name:
+        type: string
+        required: true
+        description: "Model to chat with"
+      question:
+        type: string
+        required: true
+        description: "Question or prompt for the model"
+
+  model_info:
+    description: "Get detailed information about a model"
+    template:
+      method: "show"
+      parameters:
+        model_name: "{{model_name}}"
+    parameters:
+      model_name:
+        type: string
+        required: true
+        description: "Model to inspect"
+
+  duplicate_model:
+    description: "Create a copy of an existing model"
+    template:
+      method: "copy"
+      parameters:
+        source: "{{source_model}}"
+        destination: "{{new_name}}"
+    parameters:
+      source_model:
+        type: string
+        required: true
+        description: "Model to copy from"
+      new_name:
+        type: string
+        required: true
+        description: "Name for the new model"
+
+  uninstall_model:
+    description: "Remove a model from local storage"
+    template:
+      method: "remove"
+      parameters:
+        model_name: "{{model_name}}"
+    parameters:
+      model_name:
+        type: string
+        required: true
+        description: "Model to uninstall"
+
+  text_embedding:
+    description: "Generate embeddings for text analysis"
+    template:
+      method: "embed"
+      parameters:
+        model_name: "{{model_name}}"
+        text: "{{input_text}}"
+    parameters:
+      model_name:
+        type: string
+        required: true
+        description: "Model to use for embeddings (e.g., nomic-embed-text)"
+      input_text:
+        type: string
+        required: true
+        description: "Text to generate embeddings for"
+
+  custom_model:
+    description: "Create a custom model from a Modelfile"
+    template:
+      method: "create"
+      parameters:
+        model_name: "{{name}}"
+        modelfile: "{{modelfile_path}}"
+    parameters:
+      name:
+        type: string
+        required: true
+        description: "Name for the custom model"
+      modelfile_path:
+        type: string
+        required: true
+        description: "Path to the Modelfile"
+
+  publish_model:
+    description: "Push a model to the registry"
+    template:
+      method: "push"
+      parameters:
+        model_name: "{{model_name}}"
+        insecure: false
+    parameters:
+      model_name:
+        type: string
+        required: true
+        description: "Model to push (requires authentication)"
+
+  shutdown_model:
+    description: "Stop a specific running model"
+    template:
+      method: "stop"
+      parameters:
+        model_name: "{{model_name}}"
+    parameters:
+      model_name:
+        type: string
+        required: true
+        description: "Model to stop"

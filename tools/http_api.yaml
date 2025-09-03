@@ -1,0 +1,101 @@
+name: http_api
+description: HTTP API client with templating support
+commands:
+  call_webhook:
+    description: Call a webhook with event data
+    parameters:
+      url:
+        type: string
+        description: Webhook URL
+        required: true
+      event_type:
+        type: string
+        description: Type of event to send
+        required: true
+      event_data:
+        type: object
+        description: Event payload data
+        required: true
+    template:
+      headers:
+        Content-Type: application/json
+        X-Event-Type: "{{event_type}}"
+      body:
+        event: "{{event_type}}"
+        timestamp: "{{timestamp}}"
+        data: "{{event_data}}"
+    
+  query_api:
+    description: Query a REST API endpoint
+    parameters:
+      base_url:
+        type: string
+        description: Base URL of the API
+        required: true
+      endpoint:
+        type: string
+        description: API endpoint path
+        required: true
+      query_params:
+        type: object
+        description: Query parameters
+        required: false
+      api_key:
+        type: string
+        description: API key for authentication
+        required: false
+    template:
+      url: "{{base_url}}/{{endpoint}}"
+      headers:
+        Authorization: "Bearer {{api_key}}"
+        Accept: application/json
+  
+  graphql_query:
+    description: Execute a GraphQL query
+    parameters:
+      url:
+        type: string
+        description: GraphQL endpoint URL
+        required: true
+      query:
+        type: string
+        description: GraphQL query string
+        required: true
+      variables:
+        type: object
+        description: GraphQL variables
+        required: false
+    template:
+      headers:
+        Content-Type: application/json
+      body:
+        query: "{{query}}"
+        variables: "{{variables}}"
+  
+  send_notification:
+    description: Send a notification to a service
+    parameters:
+      service_url:
+        type: string
+        description: Notification service URL
+        required: true
+      title:
+        type: string
+        description: Notification title
+        required: true
+      message:
+        type: string
+        description: Notification message
+        required: true
+      priority:
+        type: string
+        description: Priority level (low, medium, high)
+        default: medium
+    template:
+      headers:
+        Content-Type: application/json
+      body:
+        title: "{{title}}"
+        message: "{{message}}"
+        priority: "{{priority}}"
+        timestamp: "{{timestamp}}"
